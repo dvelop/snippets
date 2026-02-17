@@ -1,0 +1,13 @@
+# Redirect all to https
+# 
+RewriteEngine On
+RewriteCond %{HTTPS} =off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [QSA,L,R=301]
+
+# Redirect specific domain to https
+# 
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^domain\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.domain\.com$
+RewriteCond %{HTTPS} =off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [QSA,L,R=301]
